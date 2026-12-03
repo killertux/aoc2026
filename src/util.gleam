@@ -27,6 +27,21 @@ pub fn mmc(a: Int, b: Int) -> Int {
   }
 }
 
+pub fn permutations_of_size(items: List(a), size: Int) -> List(List(a)) {
+  case size {
+    n if n < 0 -> []
+    0 -> [[]]
+    _ -> {
+      select_each(items)
+      |> list.flat_map(fn(selection) {
+        let #(picked, remaining) = selection
+        permutations_of_size(remaining, size - 1)
+        |> list.map(fn(rest) { [picked, ..rest] })
+      })
+    }
+  }
+}
+
 pub fn permutations_up_to(items: List(a), max_size: Int) -> List(List(a)) {
   case max_size <= 0 {
     True -> [[]]
@@ -58,5 +73,25 @@ fn select_each(items: List(a)) -> List(#(a, List(a))) {
 
       [current, ..from_tail]
     }
+  }
+}
+
+pub fn is_clockwise(points: List(#(Int, Int))) -> Bool {
+  case points {
+    [] -> True
+    [head, ..] ->
+      internal_is_clockwise(list.reverse([head, ..list.reverse(points)]), 0)
+  }
+}
+
+fn internal_is_clockwise(points: List(#(Int, Int)), sum: Int) -> Bool {
+  case points {
+    [] -> sum > 0
+    [_] -> sum > 0
+    [a, b, ..rest] ->
+      internal_is_clockwise(
+        [b, ..rest],
+        sum + { { b.0 - a.0 } * { b.1 + a.1 } },
+      )
   }
 }
