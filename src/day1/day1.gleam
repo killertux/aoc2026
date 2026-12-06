@@ -10,9 +10,9 @@ import simplifile
 
 pub fn solve() -> Result(Nil, String) {
   result.all([
-    part1("src/day1/example1.txt"),
+    // part1("src/day1/example1.txt"),
     part1("src/day1/input1.txt"),
-    part2("src/day1/example1.txt"),
+    // part2("src/day1/example1.txt"),
     part2("src/day1/input1.txt"),
   ])
   |> result.replace(Nil)
