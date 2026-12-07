@@ -2,13 +2,23 @@
 # You typically do not need to edit this file
 
 packages = [
+  { name = "complex", version = "1.1.0", build_tools = ["mix"], requirements = [], otp_app = "complex", source = "hex", outer_checksum = "4588CFCC16DD333BAD4DD3AA8E54362DA903BB67B6614763AB57B0BF4DCDD00B" },
+  { name = "elixir_make", version = "0.10.1", build_tools = ["mix"], requirements = [], otp_app = "elixir_make", source = "hex", outer_checksum = "CE1EAA234BC87F0279718E793FD6F8AD35B4E8EE8D412329E3879EEE8D40ADBA" },
+  { name = "exla", version = "1.1.0", build_tools = ["mix", "make"], requirements = ["elixir_make", "fine", "nimble_pool", "nx", "telemetry", "xla"], otp_app = "exla", source = "hex", outer_checksum = "D53D4AFBDBE53FBC3D8B3A1034425277BB620D42487FF9FB65C76D3013C774C4" },
   { name = "filepath", version = "1.1.2", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "filepath", source = "hex", outer_checksum = "B06A9AF0BF10E51401D64B98E4B627F1D2E48C154967DA7AF4D0914780A6D40A" },
+  { name = "fine", version = "0.2.0", build_tools = ["mix"], requirements = [], otp_app = "fine", source = "hex", outer_checksum = "6F69A9E8DADBFD017B27F611B000362870683AE65F28AEC904F36EC4C5058DB5" },
   { name = "gleam_stdlib", version = "1.2.0", build_tools = ["gleam"], requirements = [], otp_app = "gleam_stdlib", source = "hex", outer_checksum = "93D27B978967D61211E06BB1F1062BCF36B6E546F67A575EFA928605F467AF65" },
   { name = "gleeunit", version = "1.11.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "gleeunit", source = "hex", outer_checksum = "EC31ABA74256AEA531EDF8169931D775BBB384FED0A8A1BDC4DD9354E3E21826" },
+  { name = "nimble_pool", version = "1.2.0", build_tools = ["mix"], requirements = [], otp_app = "nimble_pool", source = "hex", outer_checksum = "BC442E72578C21842589FA8E5886B6175FA5245FDBBAD35FC08DB277AC2B2C0D" },
+  { name = "nx", version = "1.1.0", build_tools = ["mix"], requirements = ["complex", "telemetry"], otp_app = "nx", source = "hex", outer_checksum = "776B15EC85128D8A2CB986503FCCD59CE295003D02261F13FFD5B065A00753BE" },
   { name = "simplifile", version = "2.7.0", build_tools = ["gleam"], requirements = ["filepath", "gleam_stdlib"], otp_app = "simplifile", source = "hex", outer_checksum = "A2727627B063E87351934C7F7F008F2D1FDB16F6DE0B8C79F9E46459CFC9C164" },
+  { name = "telemetry", version = "1.4.3", build_tools = ["rebar3"], requirements = [], otp_app = "telemetry", source = "hex", outer_checksum = "17A63581CF2E832A238287F5FE6811E8CA1F333249F1376AD653164A3C4770D4" },
+  { name = "xla", version = "0.11.0", build_tools = ["mix", "make"], requirements = ["elixir_make"], otp_app = "xla", source = "hex", outer_checksum = "2853AFAA5D0EC050F86BCCB390E888C909CE9D3457E83BC8599B84AE59CF9582" },
 ]
 
 [requirements]
+exla = { version = ">= 1.1.0 and < 2.0.0" }
 gleam_stdlib = { version = ">= 1.0.0 and < 2.0.0" }
 gleeunit = { version = ">= 1.0.0 and < 2.0.0" }
+nx = { version = ">= 1.1.0 and < 2.0.0" }
 simplifile = { version = ">= 2.7.0 and < 3.0.0" }

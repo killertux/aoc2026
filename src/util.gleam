@@ -95,3 +95,23 @@ fn internal_is_clockwise(points: List(#(Int, Int)), sum: Int) -> Bool {
       )
   }
 }
+
+pub fn solve_2x2(
+  a1: Float,
+  b1: Float,
+  c1: Float,
+  a2: Float,
+  b2: Float,
+  c2: Float,
+) -> Result(#(Float, Float), Nil) {
+  let det = a1 *. b2 -. b1 *. a2
+
+  case det == 0.0 {
+    True -> Error(Nil)
+    False -> {
+      let det_x = c1 *. b2 -. b1 *. c2
+      let det_y = a1 *. c2 -. c1 *. a2
+      Ok(#(det_x /. det, det_y /. det))
+    }
+  }
+}
