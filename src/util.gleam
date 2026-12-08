@@ -1,5 +1,7 @@
+import gleam/float
 import gleam/int
 import gleam/list
+import gleam/result
 
 pub fn dbg(val: t) -> t {
   echo val
@@ -114,4 +116,16 @@ pub fn solve_2x2(
       Ok(#(det_x /. det, det_y /. det))
     }
   }
+}
+
+pub fn solve_quadratic_equation(
+  a: Float,
+  b: Float,
+  c: Float,
+) -> Result(#(Float, Float), Nil) {
+  let theta = b *. b -. { 4.0 *. a *. c }
+  use sqrt_theta <- result.try(float.square_root(theta))
+  let x1 = { float.negate(b) -. sqrt_theta } /. { 2.0 *. a }
+  let x2 = { float.negate(b) +. sqrt_theta } /. { 2.0 *. a }
+  Ok(#(float.min(x1, x2), float.max(x1, x2)))
 }
