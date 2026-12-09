@@ -6,6 +6,7 @@ import day5/day5
 import day6/day6
 import day7/day7
 import day8/day8
+import day9/day9
 import gleam/io
 import gleam/result
 
@@ -20,6 +21,7 @@ pub fn main() -> Nil {
       day6.solve(),
       day7.solve(),
       day8.solve(),
+      day9.solve(),
     ])
   {
     Ok(_) -> io.println("Everything solved!")
