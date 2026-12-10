@@ -469,33 +469,32 @@ type Tile {
   SouthEastTrace
   SouthWestTrace
 }
-
-fn print_board(board: dict.Dict(#(Int, Int), Tile)) -> Nil {
-  let positions = dict.keys(board)
-  let max_x = list.fold(positions, 0, fn(acc, pos) { int.max(acc, pos.0) })
-  let max_y = list.fold(positions, 0, fn(acc, pos) { int.max(acc, pos.1) })
-  int.range(from: 0, to: max_y + 1, with: "", run: fn(output, y) {
-    let row =
-      int.range(from: 0, to: max_x + 1, with: "", run: fn(row, x) {
-        case dict.get(board, #(x, y)) {
-          Ok(tile) -> row <> tile_to_string(tile)
-          Error(_) -> row <> " "
-        }
-      })
-    output <> row <> "\n"
-  })
-  |> io.print()
-}
-
-fn tile_to_string(tile: Tile) -> String {
-  case tile {
-    Obstruction -> "#"
-    DamagedTrace -> "."
-    VerticalTrace -> "|"
-    HorizontalTrace -> "-"
-    SouthEastTrace -> "F"
-    SouthWestTrace -> "7"
-    NorthEastTrace -> "L"
-    NorthWestTrace -> "J"
-  }
-}
+// fn print_board(board: dict.Dict(#(Int, Int), Tile)) -> Nil {
+//   let positions = dict.keys(board)
+//   let max_x = list.fold(positions, 0, fn(acc, pos) { int.max(acc, pos.0) })
+//   let max_y = list.fold(positions, 0, fn(acc, pos) { int.max(acc, pos.1) })
+//   int.range(from: 0, to: max_y + 1, with: "", run: fn(output, y) {
+//     let row =
+//       int.range(from: 0, to: max_x + 1, with: "", run: fn(row, x) {
+//         case dict.get(board, #(x, y)) {
+//           Ok(tile) -> row <> tile_to_string(tile)
+//           Error(_) -> row <> " "
+//         }
+//       })
+//     output <> row <> "\n"
+//   })
+//   |> io.print()
+// }
+//
+// fn tile_to_string(tile: Tile) -> String {
+//   case tile {
+//     Obstruction -> "#"
+//     DamagedTrace -> "."
+//     VerticalTrace -> "|"
+//     HorizontalTrace -> "-"
+//     SouthEastTrace -> "F"
+//     SouthWestTrace -> "7"
+//     NorthEastTrace -> "L"
+//     NorthWestTrace -> "J"
+//   }
+// }
