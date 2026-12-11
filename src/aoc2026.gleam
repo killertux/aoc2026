@@ -1,5 +1,6 @@
 import day1/day1
 import day10/day10
+import day11/day11
 import day2/day2
 import day3/day3
 import day4/day4
@@ -24,6 +25,7 @@ pub fn main() -> Nil {
       day8.solve(),
       day9.solve(),
       day10.solve(),
+      day11.solve(),
     ])
   {
     Ok(_) -> io.println("Everything solved!")

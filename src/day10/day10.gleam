@@ -195,30 +195,6 @@ fn distance_to_shelters(
       distance_to_shelters(frontier, paths, known)
     }
   }
-  // case set.contains(sheleters, pos) {
-  //   True -> Ok(path)
-  //   False -> {
-  //     [Left, Right, Top, Down]
-  //     |> list.map(fn(move) {
-  //       case move {
-  //         Left -> #(Left, #(pos.0 - 1, pos.1))
-  //         Right -> #(Right, #(pos.0 + 1, pos.1))
-  //         Top -> #(Top, #(pos.0, pos.1 - 1))
-  //         Down -> #(Down, #(pos.0, pos.1 + 1))
-  //       }
-  //     })
-  //     |> list.filter(fn(p_move) { set.contains(paths, p_move.1) })
-  //     |> list.filter_map(fn(p_move) {
-  //       find_robot_path(p_move.1, set.delete(paths, p_move.1), sheleters, [
-  //         p_move.0,
-  //         ..path
-  //       ])
-  //     })
-  //     |> list.max(fn(p_a, p_b) {
-  //       int.compare(list.length(p_b), list.length(p_a))
-  //     })
-  //   }
-  // }
 }
 
 fn parse_regions(filename: String) -> Result(List(Region), String) {
